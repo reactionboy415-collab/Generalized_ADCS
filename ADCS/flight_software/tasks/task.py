@@ -106,6 +106,17 @@ class Task:
             None
 
         """
+        # Normalize and validate task name
+        if hasattr(name, "value"):
+            name = name.value
+
+        if not isinstance(name, str):
+            raise TypeError(f"Task name must be a string, got {type(name)}")
+
+        name = str(name)
+        if not name:
+            raise ValueError("Task name cannot be empty")
+
         self.name = name
         self.callback = callback
 
